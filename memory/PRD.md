@@ -30,25 +30,39 @@ Dynamic, multilingual (EN/JA/NL) personal website with admin panel for content m
 - ✅ Phase 4: travel blog with destinations / posts / filters / search / tags / video embeds (YouTube + Vimeo)
 - ✅ Phase 5: full admin panel — Edit Intro, Edit Professional, Edit Hobbies, Manage Travel Blog (destinations CRUD via dialog, posts CRUD via dedicated editor)
 - ✅ Test credentials file at /app/memory/test_credentials.md
-- ✅ 21/21 backend pytest cases pass; all frontend flows verified by testing agent
+- ✅ Iter 1: 21/21 backend pytest cases pass; all frontend flows verified by testing agent
+- ✅ Iter 2 (Feb 2026): SEO + Open Graph on every page (react-helmet-async), FastAPI lifespan refactor, server.py split into routes/ modules, UI Translations admin (live edit EN/JA/NL labels stored in MongoDB and merged on top of bundled JSON at boot), shadcn Select for social-icon picker, Cloudinary URL transformations helper (`cldUrl`) for responsive auto-format images, per-post translations (title/excerpt/content × {ja, nl}) with auto-translate via MyMemory free API. 31/31 backend tests pass.
 
 ## Prioritized Backlog
 **P1**
-- SEO: per-page meta tags + Open Graph for blog post sharing
-- Migrate from `@app.on_event` → FastAPI lifespan context manager
-- Translation management UI in admin (currently static JSON locale files)
+- (Done) ~~SEO: per-page meta tags + Open Graph for blog post sharing~~
+- (Done) ~~Migrate from `@app.on_event` → FastAPI lifespan context manager~~
+- (Done) ~~Translation management UI in admin~~
 
 **P2**
 - Comments / reactions on blog posts
 - RSS feed for travel blog
 - Auto-generated sitemap.xml
-- Replace native `<select>` for social icon picker with shadcn Select for visual consistency
-- Split server.py into routers/ modules once it grows
+- (Done) ~~Replace native `<select>` for social icon picker with shadcn Select~~
+- (Done) ~~Split server.py into routers/ modules~~
 
 **P3**
 - Server-side rendering / static export for SEO
-- Image optimization presets via Cloudinary transformations
-- Per-post translations (currently UI is translated; post content stays in source language)
+- (Done) ~~Image optimization presets via Cloudinary transformations~~
+- (Done) ~~Per-post translations (free MyMemory API)~~
+
+## Backlog after Iter 2
+**P2**
+- Comments / reactions on blog posts
+- RSS feed for travel blog
+- Auto-generated sitemap.xml
+- Validate translation keys against bundled namespace whitelist (currently admin can add arbitrary keys)
+- Tighten CORS to specific origin before public deploy
+
+**P3**
+- SSR / static export for SEO
+- Migrate translation from MyMemory (5000 words/day) → paid provider once volume requires it
+- Translation memory / glossary so the same English phrase always maps to the same Japanese phrase
 
 ## Notes
 - JWT_SECRET, Cloudinary credentials live in `/app/backend/.env` (gitignored). Rotate before public deploy.
