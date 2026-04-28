@@ -1,0 +1,110 @@
+{
+  "theme_and_archetype": {
+    "name": "Swiss Brutalist meets Organic Warmth",
+    "description": "A clean, minimalistic structure with a personal, tactile touch. Relies heavily on typography and negative space. Follows the user's request for 'Clean, modern, minimal with a personal touch'.",
+    "primary_mode": "system"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Inter, 'Noto Sans JP', sans-serif",
+      "body": "Inter, 'Noto Sans JP', sans-serif"
+    },
+    "rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "body": "text-base lg:text-lg font-light leading-relaxed text-slate-700 dark:text-slate-300",
+      "labels": "text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400"
+    }
+  },
+  "color_palette": {
+    "light": {
+      "background": "#FAF9F6",
+      "foreground": "#0F172A",
+      "primary": "#4F46E5",
+      "primary_foreground": "#FFFFFF",
+      "accent": "#F59E0B",
+      "accent_foreground": "#FFFFFF",
+      "muted": "#F1F5F9",
+      "muted_foreground": "#64748B",
+      "border": "#E2E8F0"
+    },
+    "dark": {
+      "background": "#0B0F19",
+      "foreground": "#F8FAFC",
+      "primary": "#6366F1",
+      "primary_foreground": "#FFFFFF",
+      "accent": "#FBBF24",
+      "accent_foreground": "#0F172A",
+      "muted": "#1E293B",
+      "muted_foreground": "#94A3B8",
+      "border": "#334155"
+    }
+  },
+  "layout_and_spacing": {
+    "general": "Use extreme whitespace. Containers should have at least py-24 or py-32 on desktop. Avoid centering everything; use asymmetrical, left-aligned typography.",
+    "intro_page": "Asymmetrical layout. Large typography on the left, offset profile image on the right.",
+    "professional_work": "Timeline or alternating bento grid. Use border-l border-slate-200 dark:border-slate-800 for timeline.",
+    "hobbies": "columns-2 md:columns-3 lg:columns-4 gap-6. Images should have mb-6 inside the masonry.",
+    "travel_blog": "Grid of destinations: grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8. Images inside cards should be aspect-[4/5] object-cover."
+  },
+  "components": {
+    "navigation": "Sticky, crystal glassmorphism (backdrop-blur-xl bg-white/70 dark:bg-black/60) with 1px bottom border. Must have EN/JA/NL toggle, Theme toggle, and subtle Admin login icon.",
+    "buttons": "Sharp corners or very slight rounding (rounded-md). High contrast hover states (e.g., hover:bg-slate-900 hover:text-white in light mode).",
+    "cards": "No heavy drop shadows. Use 1px borders (border-border/50) and flat backgrounds.",
+    "admin_dashboard": "Dense, functional 'Control Room' grid. Shadcn components heavily utilized here. Tables, forms, clean inputs."
+  },
+  "interactions": {
+    "hover": "Subtle translations (-translate-y-1) for travel cards. Images scale up slightly on hover (scale-105) inside hidden overflow containers.",
+    "transitions": "All state changes must use 'transition-all duration-300 ease-out'."
+  },
+  "media": {
+    "profile_photos": [
+      {
+        "url": "https://images.pexels.com/photos/31200092/pexels-photo-31200092.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Hero / Intro Profile",
+        "description": "Studio portrait of a thoughtful woman against a neutral background."
+      }
+    ],
+    "travel_destinations": [
+      {
+        "url": "https://images.unsplash.com/photo-1766802124827-0bd80273d7ac?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwdHJhdmVsJTIwZGVzdGluYXRpb24lMjBqYXBhbiUyMGxhbmRzY2FwZXxlbnwwfHx8fDE3Nzc0MDczOTJ8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Travel Blog Destination",
+        "description": "Modern architecture with reflective pool"
+      },
+      {
+        "url": "https://images.pexels.com/photos/31388903/pexels-photo-31388903.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Travel Blog Destination",
+        "description": "Mount Fuji with Chureito Pagoda"
+      },
+      {
+        "url": "https://images.pexels.com/photos/33870367/pexels-photo-33870367.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Travel Blog Destination",
+        "description": "Traditional Japanese buildings in Kyoto"
+      }
+    ],
+    "hobbies": [
+      {
+        "url": "https://images.unsplash.com/photo-1633931763868-550c1ccc4a1d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwcG90dGVyeSUyMGFydCUyMHBob3RvZ3JhcGh5JTIwc3R1ZGlvfGVufDB8fHx8MTc3NzQwNzM5OHww&ixlib=rb-4.1.0&q=85",
+        "category": "Hobby Gallery",
+        "description": "Clay pots on a table"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1608719509659-2741cdefd746?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwcG90dGVyeSUyMGFydCUyMHBob3RvZ3JhcGh5JTIwc3R1ZGlvfGVufDB8fHx8MTc3NzQwNzM5OHww&ixlib=rb-4.1.0&q=85",
+        "category": "Hobby Gallery",
+        "description": "White ceramic bowls"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install tailwindcss, shadcn, framer-motion, lucide-react.",
+    "Include Google Fonts link in index.html for 'Inter' and 'Noto Sans JP'.",
+    "Configure tailwind.config.js to map primary/accent/background colors according to the JSON color_palette logic. Also set the font family arrays.",
+    "Setup i18n for EN/JA/NL.",
+    "Implement light/dark/system theme toggle.",
+    "Admin access should be a subtle icon (e.g. login icon) placed unobtrusively in the nav or footer.",
+    "Use CSS columns (columns-2 md:columns-3) for the Hobbies masonry layout.",
+    "Use Shadcn UI components for the Admin Dashboard (CRUD forms, tables) keeping the 'Control Room' grid approach.",
+    "Add 'data-testid' attributes on ALL interactive and key informational elements."
+  ]
+}
