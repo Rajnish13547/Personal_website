@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   Compass,
+  Languages,
   LogOut,
   Mountain,
   Sparkles,
@@ -20,6 +21,7 @@ const items = [
   { to: "/admin/professional", key: "editProfessional", icon: Compass },
   { to: "/admin/hobbies", key: "editHobbies", icon: Mountain },
   { to: "/admin/blog", key: "manageBlog", icon: Compass },
+  { to: "/admin/translations", key: "editTranslations", icon: Languages },
 ];
 
 export default function AdminLayout() {

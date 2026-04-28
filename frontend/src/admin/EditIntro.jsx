@@ -4,6 +4,13 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import ImageUploader from "../components/ImageUploader";
 import { api } from "../lib/api";
 
@@ -127,18 +134,24 @@ export default function EditIntro() {
               data-testid={`intro-social-row-${i}`}
               className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center"
             >
-              <select
+              <Select
                 value={s.icon || "globe"}
-                onChange={(e) => updateSocial(i, "icon", e.target.value)}
-                data-testid={`intro-social-icon-${i}`}
-                className={`${inputCls} sm:w-32`}
+                onValueChange={(v) => updateSocial(i, "icon", v)}
               >
-                {SOCIAL_OPTIONS.map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger
+                  data-testid={`intro-social-icon-${i}`}
+                  className="sm:w-32"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {SOCIAL_OPTIONS.map((o) => (
+                    <SelectItem key={o} value={o}>
+                      {o}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <input
                 type="text"
                 placeholder="Label"

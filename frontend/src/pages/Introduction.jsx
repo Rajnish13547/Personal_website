@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
+import SEO from "../components/SEO";
+import { cldUrl } from "../lib/cloudinary";
 import { api } from "../lib/api";
 
 const ICON_MAP = {
@@ -34,6 +36,11 @@ export default function Introduction() {
       data-testid="intro-page"
       className="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-24 lg:pt-24 lg:pb-32"
     >
+      <SEO
+        title={data.name ? `${data.name} — ${data.title}` : "Introduction"}
+        description={data.tagline || data.bio?.slice(0, 160)}
+        image={cldUrl(data.profile_image, { w: 1200, h: 630 })}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         {/* Left column: typography-led intro */}
         <div className="lg:col-span-7 animate-fade-up">
@@ -105,7 +112,7 @@ export default function Introduction() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-muted">
               {data.profile_image && (
                 <img
-                  src={data.profile_image}
+                  src={cldUrl(data.profile_image, { w: 800 })}
                   alt={data.name || "Profile"}
                   data-testid="intro-profile-image"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"

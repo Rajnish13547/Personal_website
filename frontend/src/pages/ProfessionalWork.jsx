@@ -2,6 +2,7 @@ import { ExternalLink, FileText, Github } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import SEO from "../components/SEO";
 import { api } from "../lib/api";
 
 export default function ProfessionalWork() {
@@ -25,6 +26,10 @@ export default function ProfessionalWork() {
       data-testid="professional-page"
       className="max-w-6xl mx-auto px-6 lg:px-10 pt-16 pb-24 lg:pt-24 lg:pb-32"
     >
+      <SEO
+        title={t("professional.title")}
+        description={data.summary || t("professional.subtitle")}
+      />
       <div className="max-w-3xl animate-fade-up">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary mb-6">
           {t("professional.subtitle")}

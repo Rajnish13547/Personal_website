@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
+import SEO from "../components/SEO";
+import { cldUrl } from "../lib/cloudinary";
 import {
   Select,
   SelectContent,
@@ -55,6 +57,7 @@ export default function TravelBlog() {
       data-testid="travel-page"
       className="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-24 lg:pt-24 lg:pb-32"
     >
+      <SEO title={t("travel.title")} description={t("travel.subtitle")} />
       {/* Header */}
       <div className="max-w-3xl animate-fade-up">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary mb-6">
@@ -82,7 +85,7 @@ export default function TravelBlog() {
                 <div className="aspect-[4/5] overflow-hidden bg-muted">
                   {d.cover_image && (
                     <img
-                      src={d.cover_image}
+                      src={cldUrl(d.cover_image, { w: 800 })}
                       alt={d.name}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -198,7 +201,7 @@ export default function TravelBlog() {
                   <div className="aspect-[4/3] overflow-hidden bg-muted">
                     {p.cover_image && (
                       <img
-                        src={p.cover_image}
+                        src={cldUrl(p.cover_image, { w: 600 })}
                         alt={p.title}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

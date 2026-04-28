@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 
+import SEO from "../components/SEO";
+import { cldUrl } from "../lib/cloudinary";
 import { api } from "../lib/api";
 
 export default function DestinationPage() {
@@ -41,6 +43,11 @@ export default function DestinationPage() {
       data-testid="destination-page"
       className="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-24 lg:pt-16 lg:pb-32"
     >
+      <SEO
+        title={dest.name}
+        description={dest.summary}
+        image={cldUrl(dest.cover_image, { w: 1200, h: 630 })}
+      />
       <Link
         to="/travel"
         data-testid="destination-back"
@@ -65,7 +72,7 @@ export default function DestinationPage() {
           {dest.cover_image && (
             <div className="aspect-[4/5] overflow-hidden rounded-md bg-muted">
               <img
-                src={dest.cover_image}
+                src={cldUrl(dest.cover_image, { w: 900 })}
                 alt={dest.name}
                 className="h-full w-full object-cover"
               />
@@ -94,7 +101,7 @@ export default function DestinationPage() {
                 <div className="aspect-[4/3] overflow-hidden bg-muted">
                   {p.cover_image && (
                     <img
-                      src={p.cover_image}
+                      src={cldUrl(p.cover_image, { w: 600 })}
                       alt={p.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

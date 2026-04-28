@@ -1,6 +1,8 @@
 import { Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import SEO from "../components/SEO";
+
 const CONTACT_EMAIL = "rajnish18101995@gmail.com";
 
 export default function Contact() {
@@ -11,6 +13,7 @@ export default function Contact() {
       data-testid="contact-page"
       className="max-w-3xl mx-auto px-6 lg:px-10 pt-24 pb-32 lg:pt-32 text-center"
     >
+      <SEO title={t("contact.title")} description={t("contact.subtitle")} />
       <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary mb-6">
         {t("contact.subtitle")}
       </p>

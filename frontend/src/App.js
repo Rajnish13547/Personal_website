@@ -16,6 +16,7 @@ import Dashboard from "./admin/Dashboard";
 import EditHobbies from "./admin/EditHobbies";
 import EditIntro from "./admin/EditIntro";
 import EditProfessional from "./admin/EditProfessional";
+import EditTranslations from "./admin/EditTranslations";
 
 import BlogPostPage from "./pages/BlogPostPage";
 import Contact from "./pages/Contact";
@@ -68,6 +69,7 @@ function App() {
               <Route path="blog" element={<BlogManager />} />
               <Route path="blog/post/new" element={<BlogPostEditor />} />
               <Route path="blog/post/:postId" element={<BlogPostEditor />} />
+              <Route path="translations" element={<EditTranslations />} />
             </Route>
             <Route path="/*" element={<Layout><PublicShell /></Layout>} />
           </Routes>

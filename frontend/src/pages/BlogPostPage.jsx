@@ -4,26 +4,36 @@ import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 
+import SEO from "../components/SEO";
+import { cldUrl } from "../lib/cloudinary";
 import { api } from "../lib/api";
 
 function buildEmbedSrc(url) {
   if (!url) return null;
-  // YouTube
   const yt = url.match(
     /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]+)/
   );
   if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
-  // Vimeo
   const vm = url.match(/vimeo\.com\/(\d+)/);
   if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
-  return url; // fall through – assume already embed URL
+  return url;
+}
+
+/** Pick the translation for the active locale, fall back to source. */
+function pick(post, field, lang) {
+  if (!post) return "";
+  const m = post[`${field}_translations`] || {};
+  if (lang && m[lang] && m[lang].trim()) return m[lang];
+  return post[field] || "";
 }
 
 export default function BlogPostPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { slug } = useParams();
   const [post, setPost] = useState(null);
   const [dest, setDest] = useState(null);
+
+  const lang = (i18n.language || "en").split("-")[0];
 
   useEffect(() => {
     setPost(null);
@@ -54,6 +64,10 @@ export default function BlogPostPage() {
     );
   }
 
+  const title = pick(post, "title", lang);
+  const excerpt = pick(post, "excerpt", lang);
+  const content = pick(post, "content", lang);
+
   const embedSrc = buildEmbedSrc(post.video_embed);
   const date = post.published_at
     ? new Date(post.published_at).toLocaleDateString(undefined, {
@@ -68,6 +82,13 @@ export default function BlogPostPage() {
       data-testid="blog-post-page"
       className="max-w-3xl mx-auto px-6 lg:px-10 pt-12 pb-24 lg:pt-16 lg:pb-32"
     >
+      <SEO
+        title={title}
+        description={excerpt}
+        image={cldUrl(post.cover_image, { w: 1200, h: 630 })}
+        type="article"
+      />
+
       <Link
         to={dest ? `/travel/${dest.slug}` : "/travel"}
         data-testid="post-back"
@@ -84,7 +105,7 @@ export default function BlogPostPage() {
           </p>
         )}
         <h1 className="text-4xl sm:text-5xl font-black tracking-tighter leading-tight">
-          {post.title}
+          {title}
         </h1>
         {date && (
           <p className="mt-4 text-sm text-muted-foreground">
@@ -108,25 +129,22 @@ export default function BlogPostPage() {
       {post.cover_image && (
         <div className="mt-10 aspect-[16/9] overflow-hidden rounded-md bg-muted">
           <img
-            src={post.cover_image}
-            alt={post.title}
+            src={cldUrl(post.cover_image, { w: 1400 })}
+            alt={title}
             className="h-full w-full object-cover"
           />
         </div>
       )}
 
-      <div
-        data-testid="post-content"
-        className="prose-blog mt-12"
-      >
-        <ReactMarkdown>{post.content || ""}</ReactMarkdown>
+      <div data-testid="post-content" className="prose-blog mt-12">
+        <ReactMarkdown>{content || ""}</ReactMarkdown>
       </div>
 
       {embedSrc && (
         <div className="mt-12 aspect-video overflow-hidden rounded-md bg-black">
           <iframe
             src={embedSrc}
-            title={post.title}
+            title={title}
             data-testid="post-video-embed"
             className="h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

@@ -1,0 +1,35 @@
+{
+  "summary": "Iteration 2 testing complete. Backend: 31/31 pytest cases pass (10 NEW + 21 regression after server.py was split into routes/*). All new translation endpoints verified: GET /api/translations returns {en,ja,nl} dotted-key shape; GET /api/translations/keys requires admin and returns 73 rows; PUT /api/translations/{key} upserts and persists; POST /api/translate gates on auth, short-circuits same-lang, returns '' for empty, and successfully translates 'Hello world' EN->JA via MyMemory. Per-post translations dicts (title/excerpt/content_translations) round-trip via POST/GET /api/posts. Frontend: every public page emits proper <title> + og:title (Home, Travel, Blog post). Blog post page <title> reflects post title and og:image equals the cover_image URL. Cloudinary helper does not mutate non-Cloudinary (Unsplash) URLs (verified). Language toggle to JA changes nav labels (旅行ブログ etc.) and BlogPostPage falls back to EN for body when no JA translations seeded — no errors. Admin: login OK, sidebar shows 'UI Translations', /admin/translations renders 73 rows grouped by namespace, search filter narrows to 1 row, edit + save shows 'Saved' toast and persists. BlogPostEditor exposes 3 tabs (post-tab-en/ja/nl), JA tab shows post-title-ja/post-excerpt-ja/post-content-ja and post-autotranslate-ja button (clickable, calls /api/translate). EditIntro social-icon picker now uses shadcn Select (3 role=combobox elements, 0 native <select>). No console errors related to react-helmet-async.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "translations_routes.py uses `client` as both the local httpx.AsyncClient name and shadows the imported MongoDB `client` symbol if ever imported here — currently safe (db.py exports `client` separately and it's not imported in this file), but rename to `http` for clarity.",
+    "MyMemory has a 5000 words/day free quota and no API key — production-grade translation should move to a paid/keyed provider before launch; current 502 fallback is reasonable but UI shows generic error.",
+    "translations_routes update_translation only $sets the langs present in body — good — but does no key validation against the bundled set; an admin could create arbitrary new keys. Consider validating against a known key list or namespace whitelist.",
+    "BlogPost model uses Field(default_factory=dict) for translation maps — great. No length/lang-key validation on translation dicts (e.g., {'xx': '...'} would be accepted). Optional: validate keys subset of {ja, nl}.",
+    "server.py CORS uses os.environ.get('CORS_ORIGINS', '*') — wildcard with allow_credentials=True is silently disallowed by browsers; tighten before production.",
+    "JWT_SECRET, Cloudinary api_secret still present in /app/backend/.env — rotate before public deploy."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_api.py (added 10 new tests for translations + per-post translations)"
+  ],
+  "success_rate": {"backend": "100% (31/31)", "frontend": "100% of tested flows"},
+  "test_credentials": "Admin: Rajnish13547 / Auc6165635@@ (verified working). From /app/memory/test_credentials.md.",
+  "seed_data_creation": "No new seed data. Backend lifespan auto-seeds page_content, destinations (3), blog_posts (5), admin_user, and seed_translations_if_empty populated 73 translation keys from /app/frontend/src/locales/{en,ja,nl}/translation.json.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest at /app/backend/tests/test_api.py (31 tests). New testids in iter2: admin-edit-translations, translation-row-{key}, translation-{key}-{lang}, translation-save-{key}, post-tab-{en|ja|nl}, post-autotranslate-{ja|nl}, post-title-{ja|nl}, post-excerpt-{ja|nl}, post-content-{ja|nl}. Sidebar 'UI Translations' link routes to /admin/translations. EditIntro icon picker is shadcn (role=combobox). MyMemory translate proxy is real — treat 502 as infra/rate-limit (test_translate_en_to_ja uses pytest.skip on 502). cldUrl helper leaves non-Cloudinary URLs untouched (verified Unsplash URL rendered as-is). Blog post locale fallback works: no JA translation seeded for posts -> body falls back to EN, while UI chrome still translates.",
+  "rca of the issue": "No issues to RCA — all flows working. Note: in admin sidebar text-scan one early scan returned False because i18n had not yet merged the API translations on the very first /admin render; subsequent navigations and the screenshot confirmed 'UI Translations' link is rendered correctly. Not a bug."
+}

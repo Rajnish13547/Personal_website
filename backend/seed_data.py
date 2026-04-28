@@ -284,3 +284,22 @@ async def seed_if_empty(db):
         await db.destinations.insert_many([d.copy() for d in DESTINATIONS])
     if await db.blog_posts.count_documents({}) == 0:
         await db.blog_posts.insert_many([p.copy() for p in BLOG_POSTS])
+
+
+async def seed_translations_if_empty(db, bundled: dict):
+    """Upsert UI translation keys from bundled JSON.
+    - First boot: full seed.
+    - Later boots: only inserts NEW keys (existing edits are preserved).
+    bundled: { 'en': {dotted.key: value}, 'ja': {...}, 'nl': {...} }
+    """
+    keys = set()
+    for lang_map in bundled.values():
+        keys.update(lang_map.keys())
+    for key in sorted(keys):
+        existing = await db.translations.find_one({"key": key})
+        if existing:
+            continue
+        doc = {"key": key}
+        for lang, mapping in bundled.items():
+            doc[lang] = mapping.get(key, "")
+        await db.translations.insert_one(doc)

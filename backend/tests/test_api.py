@@ -235,3 +235,153 @@ def test_cloudinary_signature_shape(session, auth_headers):
     for k in ("signature", "timestamp", "cloud_name", "api_key", "folder"):
         assert k in data and data[k] not in (None, "")
     assert data["cloud_name"] == "dc4flqce0"
+
+
+# ---------- UI Translations (new in iter2) ----------
+def test_translations_get_shape(session):
+    r = session.get(f"{API}/translations")
+    assert r.status_code == 200, r.text
+    data = r.json()
+    # Three lang buckets present
+    for lang in ("en", "ja", "nl"):
+        assert lang in data, f"missing {lang} in translations"
+        assert isinstance(data[lang], dict)
+    # Dotted-key seeded values
+    assert "nav.intro" in data["en"], f"nav.intro missing from EN keys: {list(data['en'])[:10]}"
+    assert isinstance(data["en"]["nav.intro"], str)
+    # JA should also have nav.intro (locale file ships JA bundle)
+    assert "nav.intro" in data["ja"]
+
+
+def test_translations_keys_requires_auth(session):
+    r = session.get(f"{API}/translations/keys")
+    assert r.status_code == 401
+
+
+def test_translations_keys_admin_returns_rows(session, auth_headers):
+    r = session.get(f"{API}/translations/keys", headers=auth_headers)
+    assert r.status_code == 200, r.text
+    data = r.json()
+    assert isinstance(data, list)
+    assert len(data) >= 70, f"expected 70+ keys, got {len(data)}"
+    sample = data[0]
+    assert "key" in sample
+    # at least one of the lang fields present
+    assert any(k in sample for k in ("en", "ja", "nl"))
+
+
+def test_translation_put_persists(session, auth_headers):
+    key = "nav.intro"
+    # Get current EN
+    cur = session.get(f"{API}/translations").json()
+    old_en = cur["en"].get(key, "")
+    new_en = f"TEST_{uuid.uuid4().hex[:6]}"
+    r = session.put(
+        f"{API}/translations/{key}",
+        json={"values": {"en": new_en}},
+        headers=auth_headers,
+    )
+    assert r.status_code == 200, r.text
+    # GET again to verify persistence
+    after = session.get(f"{API}/translations").json()
+    assert after["en"][key] == new_en
+    # Restore
+    session.put(
+        f"{API}/translations/{key}",
+        json={"values": {"en": old_en}},
+        headers=auth_headers,
+    )
+
+
+# ---------- /api/translate proxy ----------
+def test_translate_no_auth(session):
+    r = session.post(f"{API}/translate", json={"text": "Hi", "from_lang": "en", "to_lang": "ja"})
+    assert r.status_code == 401
+
+
+def test_translate_same_lang_short_circuit(session, auth_headers):
+    r = session.post(
+        f"{API}/translate",
+        json={"text": "Hello", "from_lang": "en", "to_lang": "en"},
+        headers=auth_headers,
+    )
+    assert r.status_code == 200
+    assert r.json()["translated"] == "Hello"
+
+
+def test_translate_empty_text(session, auth_headers):
+    r = session.post(
+        f"{API}/translate",
+        json={"text": "", "from_lang": "en", "to_lang": "ja"},
+        headers=auth_headers,
+    )
+    assert r.status_code == 200
+    assert r.json()["translated"] == ""
+
+
+def test_translate_en_to_ja(session, auth_headers):
+    r = session.post(
+        f"{API}/translate",
+        json={"text": "Hello world", "from_lang": "en", "to_lang": "ja"},
+        headers=auth_headers,
+    )
+    # MyMemory may rate-limit (502) — treat as non-critical infra
+    if r.status_code == 502:
+        pytest.skip(f"MyMemory upstream failure (likely rate-limit): {r.text}")
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert "translated" in out
+    assert isinstance(out["translated"], str)
+    assert out["translated"].strip() != ""
+    # Should differ from input (translated) unless MyMemory echoes
+    assert out["translated"].lower() != "hello world"
+
+
+# ---------- Per-post translations ----------
+def test_post_translations_create_get(session, auth_headers):
+    # Create a destination + post with translations
+    slug = f"test-dest-tx-{uuid.uuid4().hex[:6]}"
+    rd = session.post(
+        f"{API}/destinations",
+        json={"slug": slug, "name": "TEST Dest TX", "region": "X", "summary": "s"},
+        headers=auth_headers,
+    )
+    assert rd.status_code == 200
+    dest_id = rd.json()["id"]
+
+    pslug = f"test-post-tx-{uuid.uuid4().hex[:6]}"
+    payload = {
+        "destination_id": dest_id,
+        "slug": pslug,
+        "title": "Hello",
+        "excerpt": "An excerpt",
+        "content": "Body text",
+        "tags": ["test"],
+        "title_translations": {"ja": "こんにちは", "nl": "Hallo"},
+        "excerpt_translations": {"ja": "抜粋", "nl": "Uittreksel"},
+        "content_translations": {"ja": "本文", "nl": "Inhoud"},
+    }
+    rp = session.post(f"{API}/posts", json=payload, headers=auth_headers)
+    assert rp.status_code == 200, rp.text
+    post_id = rp.json()["id"]
+
+    # GET by slug verifies persistence of translation dicts
+    rg = session.get(f"{API}/posts/{pslug}")
+    assert rg.status_code == 200
+    got = rg.json()
+    assert got["title_translations"]["ja"] == "こんにちは"
+    assert got["excerpt_translations"]["nl"] == "Uittreksel"
+    assert got["content_translations"]["ja"] == "本文"
+
+    # Cleanup
+    session.delete(f"{API}/posts/{post_id}", headers=auth_headers)
+    session.delete(f"{API}/destinations/{dest_id}", headers=auth_headers)
+
+
+def test_existing_post_optional_translations(session):
+    # Existing seeded post should still GET fine (translations may be empty dicts)
+    r = session.get(f"{API}/posts/first-night-in-tokyo")
+    assert r.status_code == 200
+    data = r.json()
+    assert "title_translations" in data
+    assert isinstance(data["title_translations"], dict)
