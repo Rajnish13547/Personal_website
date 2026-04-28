@@ -76,11 +76,23 @@ agenthub/agents/youtube/db
 # Build caches
 .cache/
 
-memory/test_credentials.md
+memory/
+test_reports/
 
 # Mobile development
 android-sdk/frontend/node_modules/.cache/default-development/0.pack
 frontend/node_modules/.cache/default-development/0.pack
+-e 
+# Environment and credential files
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+credentials.json
+*.pem
+*.key
+.credentials
 -e 
 # Environment and credential files
 .env

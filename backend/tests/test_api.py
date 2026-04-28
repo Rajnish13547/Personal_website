@@ -15,8 +15,9 @@ if not BASE_URL:
 BASE_URL = BASE_URL.rstrip("/")
 API = f"{BASE_URL}/api"
 
-ADMIN_USER = "Rajnish13547"
-ADMIN_PASS = "Auc6165635@@"
+ADMIN_USER = os.environ.get("ADMIN_USERNAME", "admin")
+ADMIN_PASS = os.environ.get("ADMIN_PASSWORD", "admin")
+EXPECTED_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME", "")
 
 
 @pytest.fixture(scope="session")
@@ -234,7 +235,7 @@ def test_cloudinary_signature_shape(session, auth_headers):
     data = r.json()
     for k in ("signature", "timestamp", "cloud_name", "api_key", "folder"):
         assert k in data and data[k] not in (None, "")
-    assert data["cloud_name"] == "dc4flqce0"
+    assert data["cloud_name"] == EXPECTED_CLOUD_NAME or EXPECTED_CLOUD_NAME == ""
 
 
 # ---------- UI Translations (new in iter2) ----------

@@ -1,6 +1,8 @@
 import { Github } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+const GITHUB_URL = process.env.REACT_APP_GITHUB_URL || "https://github.com";
+
 export default function Footer() {
   const { t } = useTranslation();
   return (
@@ -13,7 +15,7 @@ export default function Footer() {
           <span>{t("footer.built")}</span>
           <a
             data-testid="footer-github-link"
-            href="https://github.com/Rajnish13547"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-foreground hover:text-primary transition-colors"

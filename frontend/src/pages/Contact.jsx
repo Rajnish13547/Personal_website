@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 
 import SEO from "../components/SEO";
 
-const CONTACT_EMAIL = "rajnish18101995@gmail.com";
+const CONTACT_EMAIL =
+  process.env.REACT_APP_CONTACT_EMAIL || "you@example.com";
 
 export default function Contact() {
   const { t } = useTranslation();
