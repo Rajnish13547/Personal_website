@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "intro": "はじめに",
+    "professional": "プロの仕事",
+    "hobbies": "趣味",
+    "travel": "旅行ブログ",
+    "contact": "お問い合わせ",
+    "admin": "管理者",
+    "login": "ログイン"
+  },
+  "common": {
+    "loading": "読み込み中…",
+    "error": "問題が発生しました",
+    "retry": "再試行",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "create": "作成",
+    "back": "戻る",
+    "search": "検索",
+    "all": "すべて",
+    "newest": "新しい順",
+    "oldest": "古い順",
+    "noResults": "結果が見つかりません",
+    "language": "言語",
+    "theme": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  },
+  "intro": {
+    "headline": "こんにちは。",
+    "readMore": "プロフィールを見る",
+    "downloadResume": "履歴書をダウンロード",
+    "viewWork": "作品を見る"
+  },
+  "professional": {
+    "title": "プロの仕事",
+    "subtitle": "キャリアのタイムライン。",
+    "viewGithub": "GitHubを見る",
+    "downloadResume": "履歴書をダウンロード",
+    "projects": "主なプロジェクト"
+  },
+  "hobbies": {
+    "title": "趣味のこと",
+    "subtitle": "エディタの外で。"
+  },
+  "travel": {
+    "title": "旅行ブログ",
+    "subtitle": "旅先からのノート。",
+    "destinations": "目的地",
+    "filterByDest": "目的地",
+    "filterByTag": "タグ",
+    "sortBy": "並び替え",
+    "searchPlaceholder": "投稿を検索…",
+    "viewPosts": "投稿を見る",
+    "readPost": "記事を読む",
+    "postsIn": "{{name}}の投稿",
+    "backToBlog": "すべての目的地に戻る",
+    "publishedOn": "公開日 {{date}}"
+  },
+  "contact": {
+    "title": "ご連絡ください",
+    "subtitle": "メールが一番早いです。下のアイコンをクリックしてください。",
+    "emailMe": "メールを送る"
+  },
+  "footer": {
+    "built": "React、FastAPI、MongoDBで構築。ソースは",
+    "github": "GitHub",
+    "rights": "すべての考えは私個人のものです。"
+  },
+  "admin": {
+    "loginTitle": "管理者ログイン",
+    "username": "ユーザー名",
+    "password": "パスワード",
+    "signIn": "サインイン",
+    "signOut": "サインアウト",
+    "dashboard": "ダッシュボード",
+    "editIntro": "はじめにを編集",
+    "editProfessional": "プロの仕事を編集",
+    "editHobbies": "趣味を編集",
+    "manageBlog": "旅行ブログを管理",
+    "destinations": "目的地",
+    "posts": "投稿",
+    "addNew": "新規追加",
+    "uploadImage": "画像をアップロード",
+    "saved": "保存しました",
+    "deleted": "削除しました",
+    "loginFailed": "認証情報が無効です"
+  }
+}

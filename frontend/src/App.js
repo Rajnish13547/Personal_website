@@ -1,53 +1,80 @@
-import { useEffect } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { Toaster } from "@/components/ui/sonner";
+import Footer from "./components/Footer";
+import Layout from "./components/Layout";
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import { AuthProvider } from "./contexts/AuthContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import AdminLayout from "./admin/AdminLayout";
+import BlogManager from "./admin/BlogManager";
+import BlogPostEditor from "./admin/BlogPostEditor";
+import Dashboard from "./admin/Dashboard";
+import EditHobbies from "./admin/EditHobbies";
+import EditIntro from "./admin/EditIntro";
+import EditProfessional from "./admin/EditProfessional";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+import BlogPostPage from "./pages/BlogPostPage";
+import Contact from "./pages/Contact";
+import DestinationPage from "./pages/DestinationPage";
+import Hobbies from "./pages/Hobbies";
+import Introduction from "./pages/Introduction";
+import Login from "./pages/Login";
+import ProfessionalWork from "./pages/ProfessionalWork";
+import TravelBlog from "./pages/TravelBlog";
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function PublicShell() {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="grain min-h-screen flex flex-col bg-background text-foreground">
+      <Navbar />
+      <main className="flex-1 relative z-10">
+        <Routes>
+          <Route path="/" element={<Introduction />} />
+          <Route path="/professional" element={<ProfessionalWork />} />
+          <Route path="/hobbies" element={<Hobbies />} />
+          <Route path="/travel" element={<TravelBlog />} />
+          <Route path="/travel/:slug" element={<DestinationPage />} />
+          <Route path="/travel/post/:slug" element={<BlogPostPage />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
+      <Footer />
     </div>
   );
-};
+}
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route
+              path="/admin/*"
+              element={
+                <ProtectedRoute>
+                  <AdminLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Dashboard />} />
+              <Route path="intro" element={<EditIntro />} />
+              <Route path="professional" element={<EditProfessional />} />
+              <Route path="hobbies" element={<EditHobbies />} />
+              <Route path="blog" element={<BlogManager />} />
+              <Route path="blog/post/new" element={<BlogPostEditor />} />
+              <Route path="blog/post/:postId" element={<BlogPostEditor />} />
+            </Route>
+            <Route path="/*" element={<Layout><PublicShell /></Layout>} />
+          </Routes>
+        </BrowserRouter>
+        <Toaster />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

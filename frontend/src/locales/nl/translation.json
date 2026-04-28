@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "intro": "Introductie",
+    "professional": "Professioneel werk",
+    "hobbies": "Hobby's",
+    "travel": "Reisblog",
+    "contact": "Contact",
+    "admin": "Beheerder",
+    "login": "Inloggen"
+  },
+  "common": {
+    "loading": "Laden…",
+    "error": "Er ging iets mis",
+    "retry": "Opnieuw",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "create": "Aanmaken",
+    "back": "Terug",
+    "search": "Zoeken",
+    "all": "Alle",
+    "newest": "Nieuwste eerst",
+    "oldest": "Oudste eerst",
+    "noResults": "Geen resultaten",
+    "language": "Taal",
+    "theme": "Thema",
+    "light": "Licht",
+    "dark": "Donker",
+    "system": "Systeem"
+  },
+  "intro": {
+    "headline": "Hallo.",
+    "readMore": "Meer over mij",
+    "downloadResume": "CV downloaden",
+    "viewWork": "Bekijk mijn werk"
+  },
+  "professional": {
+    "title": "Professioneel werk",
+    "subtitle": "Een carrière tijdlijn.",
+    "viewGithub": "Bekijk GitHub",
+    "downloadResume": "CV downloaden",
+    "projects": "Geselecteerde projecten"
+  },
+  "hobbies": {
+    "title": "Wat ik voor de lol doe",
+    "subtitle": "Buiten de editor."
+  },
+  "travel": {
+    "title": "Reisblog",
+    "subtitle": "Notities van onderweg.",
+    "destinations": "Bestemmingen",
+    "filterByDest": "Bestemming",
+    "filterByTag": "Label",
+    "sortBy": "Sorteren",
+    "searchPlaceholder": "Zoek posts…",
+    "viewPosts": "Bekijk posts",
+    "readPost": "Lees post",
+    "postsIn": "Posts in {{name}}",
+    "backToBlog": "Terug naar alle bestemmingen",
+    "publishedOn": "Gepubliceerd op {{date}}"
+  },
+  "contact": {
+    "title": "Neem contact op",
+    "subtitle": "E-mail is het snelst. Klik op het icoon hieronder.",
+    "emailMe": "Stuur me een e-mail"
+  },
+  "footer": {
+    "built": "Gebouwd met React, FastAPI en MongoDB. Bron op",
+    "github": "GitHub",
+    "rights": "Alle gedachten zijn van mij."
+  },
+  "admin": {
+    "loginTitle": "Beheerder login",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "signIn": "Inloggen",
+    "signOut": "Uitloggen",
+    "dashboard": "Dashboard",
+    "editIntro": "Introductie bewerken",
+    "editProfessional": "Professioneel bewerken",
+    "editHobbies": "Hobby's bewerken",
+    "manageBlog": "Reisblog beheren",
+    "destinations": "Bestemmingen",
+    "posts": "Posts",
+    "addNew": "Nieuwe toevoegen",
+    "uploadImage": "Afbeelding uploaden",
+    "saved": "Opgeslagen",
+    "deleted": "Verwijderd",
+    "loginFailed": "Ongeldige inloggegevens"
+  }
+}

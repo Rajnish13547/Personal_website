@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "intro": "Introduction",
+    "professional": "Professional Work",
+    "hobbies": "Hobbies",
+    "travel": "Travel Blog",
+    "contact": "Contact",
+    "admin": "Admin",
+    "login": "Login"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "back": "Back",
+    "search": "Search",
+    "all": "All",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "noResults": "No results found",
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "intro": {
+    "headline": "Hello.",
+    "readMore": "Read more about me",
+    "downloadResume": "Download resume",
+    "viewWork": "View my work"
+  },
+  "professional": {
+    "title": "Professional Work",
+    "subtitle": "A career timeline.",
+    "viewGithub": "View GitHub",
+    "downloadResume": "Download resume",
+    "projects": "Selected projects"
+  },
+  "hobbies": {
+    "title": "Things I do for fun",
+    "subtitle": "Outside the editor."
+  },
+  "travel": {
+    "title": "Travel Blog",
+    "subtitle": "Notes from the road.",
+    "destinations": "Destinations",
+    "filterByDest": "Destination",
+    "filterByTag": "Tag",
+    "sortBy": "Sort by",
+    "searchPlaceholder": "Search posts…",
+    "viewPosts": "View posts",
+    "readPost": "Read post",
+    "postsIn": "Posts in {{name}}",
+    "backToBlog": "Back to all destinations",
+    "publishedOn": "Published {{date}}"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "The easiest way to reach me is email. Click the icon below.",
+    "emailMe": "Email me"
+  },
+  "footer": {
+    "built": "Built with React, FastAPI, and MongoDB. Source on",
+    "github": "GitHub",
+    "rights": "All thoughts are my own."
+  },
+  "admin": {
+    "loginTitle": "Admin login",
+    "username": "Username",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "dashboard": "Dashboard",
+    "editIntro": "Edit Introduction",
+    "editProfessional": "Edit Professional",
+    "editHobbies": "Edit Hobbies",
+    "manageBlog": "Manage Travel Blog",
+    "destinations": "Destinations",
+    "posts": "Posts",
+    "addNew": "Add new",
+    "uploadImage": "Upload image",
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "loginFailed": "Invalid credentials"
+  }
+}

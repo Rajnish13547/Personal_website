@@ -1,0 +1,237 @@
+"""Backend API tests for personal website (FastAPI + Mongo)."""
+import os
+import uuid
+import pytest
+import requests
+
+BASE_URL = os.environ.get("REACT_APP_BACKEND_URL")
+if not BASE_URL:
+    # Fallback: read frontend .env
+    with open("/app/frontend/.env") as f:
+        for line in f:
+            if line.startswith("REACT_APP_BACKEND_URL="):
+                BASE_URL = line.split("=", 1)[1].strip()
+                break
+BASE_URL = BASE_URL.rstrip("/")
+API = f"{BASE_URL}/api"
+
+ADMIN_USER = "Rajnish13547"
+ADMIN_PASS = "Auc6165635@@"
+
+
+@pytest.fixture(scope="session")
+def session():
+    s = requests.Session()
+    s.headers.update({"Content-Type": "application/json"})
+    return s
+
+
+@pytest.fixture(scope="session")
+def token(session):
+    r = session.post(f"{API}/auth/login", json={"username": ADMIN_USER, "password": ADMIN_PASS})
+    assert r.status_code == 200, f"login failed: {r.status_code} {r.text}"
+    data = r.json()
+    assert "access_token" in data and isinstance(data["access_token"], str)
+    return data["access_token"]
+
+
+@pytest.fixture(scope="session")
+def auth_headers(token):
+    return {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+
+
+# ---------- Health ----------
+def test_root_ok(session):
+    r = session.get(f"{API}/")
+    assert r.status_code == 200
+    body = r.json()
+    assert body.get("ok") is True
+
+
+# ---------- Auth ----------
+def test_login_wrong_creds(session):
+    r = session.post(f"{API}/auth/login", json={"username": "wrong", "password": "wrong"})
+    assert r.status_code == 401
+
+
+def test_me_no_token(session):
+    r = session.get(f"{API}/auth/me")
+    assert r.status_code == 401
+
+
+def test_me_with_token(session, auth_headers):
+    r = session.get(f"{API}/auth/me", headers=auth_headers)
+    assert r.status_code == 200
+    assert r.json().get("username") == ADMIN_USER
+
+
+# ---------- Content ----------
+def test_intro_seeded(session):
+    r = session.get(f"{API}/content/intro")
+    assert r.status_code == 200
+    data = r.json()
+    assert data.get("name")
+    assert data.get("bio")
+    assert data.get("profile_image")
+    assert isinstance(data.get("social_links"), list) and len(data["social_links"]) > 0
+
+
+def test_professional_seeded(session):
+    r = session.get(f"{API}/content/professional")
+    assert r.status_code == 200
+    data = r.json()
+    assert data.get("summary")
+    assert isinstance(data.get("experiences"), list) and len(data["experiences"]) >= 1
+
+
+def test_hobbies_seeded(session):
+    r = session.get(f"{API}/content/hobbies")
+    assert r.status_code == 200
+    data = r.json()
+    assert isinstance(data.get("items"), list) and len(data["items"]) >= 1
+
+
+def test_intro_put_requires_auth(session):
+    r = session.put(f"{API}/content/intro", json={"name": "x"})
+    assert r.status_code == 401
+
+
+def test_intro_put_persists(session, auth_headers):
+    # Get current
+    cur = session.get(f"{API}/content/intro").json()
+    new_tagline = f"TEST tagline {uuid.uuid4().hex[:6]}"
+    payload = dict(cur)
+    payload["tagline"] = new_tagline
+    payload.pop("updated_at", None)
+    r = session.put(f"{API}/content/intro", json=payload, headers=auth_headers)
+    assert r.status_code == 200, r.text
+    # GET to verify persisted
+    after = session.get(f"{API}/content/intro").json()
+    assert after.get("tagline") == new_tagline
+    # Restore
+    payload["tagline"] = cur.get("tagline", "")
+    session.put(f"{API}/content/intro", json=payload, headers=auth_headers)
+
+
+# ---------- Destinations ----------
+def test_list_destinations_three(session):
+    r = session.get(f"{API}/destinations")
+    assert r.status_code == 200
+    data = r.json()
+    slugs = {d["slug"] for d in data}
+    assert {"japan", "netherlands", "iceland"}.issubset(slugs)
+
+
+def test_get_japan(session):
+    r = session.get(f"{API}/destinations/japan")
+    assert r.status_code == 200
+    assert r.json()["name"] == "Japan"
+
+
+# ---------- Posts ----------
+def test_posts_seeded_5(session):
+    r = session.get(f"{API}/posts")
+    assert r.status_code == 200
+    data = r.json()
+    assert len(data) >= 5
+
+
+def test_posts_filter_japan_3(session):
+    r = session.get(f"{API}/posts", params={"destination_slug": "japan"})
+    assert r.status_code == 200
+    assert len(r.json()) == 3
+
+
+def test_posts_filter_tag_temples(session):
+    r = session.get(f"{API}/posts", params={"tag": "temples"})
+    assert r.status_code == 200
+    data = r.json()
+    assert len(data) >= 1
+    assert all("temples" in p["tags"] for p in data)
+
+
+def test_posts_search_tokyo(session):
+    r = session.get(f"{API}/posts", params={"search": "tokyo"})
+    assert r.status_code == 200
+    data = r.json()
+    assert len(data) >= 1
+    # case-insensitive: any post should contain 'tokyo' in title/excerpt/content
+    for p in data:
+        blob = (p.get("title", "") + p.get("excerpt", "") + p.get("content", "")).lower()
+        assert "tokyo" in blob
+
+
+def test_posts_sort_reverse(session):
+    newest = session.get(f"{API}/posts", params={"sort": "newest"}).json()
+    oldest = session.get(f"{API}/posts", params={"sort": "oldest"}).json()
+    assert [p["id"] for p in newest] == list(reversed([p["id"] for p in oldest]))
+
+
+def test_posts_tags_aggregate(session):
+    r = session.get(f"{API}/posts/tags")
+    assert r.status_code == 200
+    data = r.json()
+    assert isinstance(data, list) and len(data) > 0
+    sample = data[0]
+    assert "tag" in sample and "count" in sample
+
+
+def test_get_post_by_slug(session):
+    r = session.get(f"{API}/posts/first-night-in-tokyo")
+    assert r.status_code == 200
+    assert r.json()["slug"] == "first-night-in-tokyo"
+
+
+# ---------- Destination + Post CRUD with auth ----------
+def test_destination_post_crud(session, auth_headers):
+    slug = f"test-dest-{uuid.uuid4().hex[:6]}"
+    r = session.post(f"{API}/destinations", json={
+        "slug": slug, "name": "TEST Dest", "region": "X", "summary": "s", "cover_image": ""
+    }, headers=auth_headers)
+    assert r.status_code == 200, r.text
+    dest = r.json()
+    dest_id = dest["id"]
+
+    # No auth
+    r401 = session.post(f"{API}/destinations", json={"slug": "x", "name": "y"})
+    assert r401.status_code == 401
+
+    # Create post
+    pslug = f"test-post-{uuid.uuid4().hex[:6]}"
+    rp = session.post(f"{API}/posts", json={
+        "destination_id": dest_id, "slug": pslug, "title": "TEST Post",
+        "excerpt": "e", "tags": ["test"], "content": "c"
+    }, headers=auth_headers)
+    assert rp.status_code == 200, rp.text
+    post_id = rp.json()["id"]
+
+    # Update post
+    ru = session.put(f"{API}/posts/{post_id}", json={
+        "destination_id": dest_id, "slug": pslug, "title": "TEST Post Updated",
+        "excerpt": "e", "tags": ["test"], "content": "c"
+    }, headers=auth_headers)
+    assert ru.status_code == 200
+    assert ru.json()["title"] == "TEST Post Updated"
+
+    # Delete post
+    rd = session.delete(f"{API}/posts/{post_id}", headers=auth_headers)
+    assert rd.status_code == 200
+
+    # Delete destination
+    rdd = session.delete(f"{API}/destinations/{dest_id}", headers=auth_headers)
+    assert rdd.status_code == 200
+
+
+# ---------- Cloudinary signature ----------
+def test_cloudinary_signature_requires_auth(session):
+    r = session.get(f"{API}/cloudinary/signature")
+    assert r.status_code == 401
+
+
+def test_cloudinary_signature_shape(session, auth_headers):
+    r = session.get(f"{API}/cloudinary/signature", headers=auth_headers)
+    assert r.status_code == 200, r.text
+    data = r.json()
+    for k in ("signature", "timestamp", "cloud_name", "api_key", "folder"):
+        assert k in data and data[k] not in (None, "")
+    assert data["cloud_name"] == "dc4flqce0"
